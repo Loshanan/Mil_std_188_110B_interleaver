@@ -204,6 +204,8 @@ Started project on 03/Sep/2026
 14/Nov/2026 - Saturday worked on full day found sob mismatch while giving, now only 6 bit mismatching in board run; need debug
 16/Nov/2026 - bit flip happens in interleaver (~ 1.5 hour)
 17/Nov/2026 - debug in few bits board run (~1.5 hour)
+29/Nov/2026 - after working for few days found issue : big memory causing unexpected errors eventhough timing was pass in nextpnr.
+
 -->
 
 <!--

@@ -95,7 +95,7 @@ $(TOP).json: $(RTL_CORE) $(RTL_BRIDGE) $(TOP_RTL)
 	yosys -m ghdl -p "ghdl --std=$(STD) $^ -e $(TOP); synth_gowin -top $(TOP) -json $@"
 
 $(TOP)_pnr.json: $(TOP).json $(SDC)
-	nextpnr-himbaechel --json $< --freq 27 --write $@ --device $(DEVICE) --vopt family=$(FAMILY) --vopt cst=$(SDC)
+	nextpnr-himbaechel --json $< --freq 27 --write $@ --device $(DEVICE) --vopt family=$(FAMILY) --vopt cst=$(SDC) --report pnr_report.json
 
 $(TOP).fs: $(TOP)_pnr.json
 	/mnt/work/projects/.tangnano9k/bin/gowin_pack -d $(FAMILY) -o $@ $<
@@ -104,7 +104,7 @@ load: $(TOP).fs
 	openFPGALoader -b $(BOARD) $<
 
 clean:
-		rm -rf $(WORK_DIR) $(LOG_DIR)/* ./test/__pycache__
+	rm -rf $(WORK_DIR) $(LOG_DIR)/* $(TOP).fs ./test/__pycache__
 
 .PHONY: all regression sim wave sim_bridge wave_bridge load clean
 .INTERMEDIATE: $(TOP).json $(TOP)_pnr.json

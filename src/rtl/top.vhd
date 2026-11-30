@@ -144,6 +144,6 @@ begin
         m_data      => w_rx_data,
         m_sop       => w_rx_sop,
         m_eop       => w_rx_eop,
-        i_config    => "000"
+        i_config    => g_INTL_CONFIG
     );
 end architecture;

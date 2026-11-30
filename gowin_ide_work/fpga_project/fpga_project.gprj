@@ -1,0 +1,15 @@
+<?xml version="1" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW1NR-9C" pn="GW1NR-LV9QN88PC6/I5">gw1nr9c-004</Device>
+    <FileList>
+        <File path="/mnt/work/projects/hf_mod_interleaver/src/rtl/bridge/uart_avlnst_bridge.vhd" type="file.vhdl" enable="1"/>
+        <File path="/mnt/work/projects/hf_mod_interleaver/src/rtl/core/hf_mod_interleaver.vhd" type="file.vhdl" enable="1"/>
+        <File path="/mnt/work/projects/hf_mod_interleaver/src/rtl/fifo/fifo_sync.vhd" type="file.vhdl" enable="1"/>
+        <File path="/mnt/work/projects/hf_mod_interleaver/src/rtl/top.vhd" type="file.vhdl" enable="1"/>
+        <File path="/mnt/work/projects/hf_mod_interleaver/src/rtl/uart/uart_trx.vhd" type="file.vhdl" enable="1"/>
+        <File path="/mnt/work/projects/hf_mod_interleaver/src/sdc/tangnano9k.cst" type="file.cst" enable="1"/>
+    </FileList>
+</Project>
