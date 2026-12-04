@@ -205,6 +205,7 @@ Started project on 03/Sep/2026
 16/Nov/2026 - bit flip happens in interleaver (~ 1.5 hour)
 17/Nov/2026 - debug in few bits board run (~1.5 hour)
 29/Nov/2026 - after working for few days found issue : big memory causing unexpected errors eventhough timing was pass in nextpnr.
+03/Dev/2026 - synthesized in gowin ide and design works fine in board. need resource optimize, clean (~1.5 hour)
 
 -->
 
@@ -221,7 +222,12 @@ DONE-------------------------------------------- *) uart bridge out test
 1) add pass count to regression
 DONE-------------------------------------------- *) board setup
 DONE-------------------------------------------- *) Synth, Route
-*) python test to run on board
+DONE-------------------------------------------- *) python test to run on board
+1) test for all waveforms with larger data size
+DONE-------------------------------------------- *) find reason for difference between nextpnr and gowin - nextpnr don't know that this perticular BSRAM cannot be configured to 1 or 2 bit
+DONE-------------------------------------------- *) resource opt     -- 4 BSRAM instead of 1 since GW1NR-9C doesn't support 1 bit width memory - Bad design decision
+2) Make it synchrounous reset for the core
+4) clean 
 *) Documentation and finish
 *) push and CV update
 -->

@@ -1,5 +1,5 @@
 IO_LOC "i_clk" 52;
-IO_PORT "clk" PULL_MODE=UP;
+IO_PORT "i_clk" PULL_MODE=UP;
 IO_LOC "i_rstn" 3;
 
 IO_LOC "i_uart_rx" 18;

@@ -28,11 +28,24 @@ end hf_mod_interleaver;
 architecture arc_interleaver of hf_mod_interleaver is
 
     -------------------------------------------------
+    -- functions
+    -------------------------------------------------
+    function f_next_pow2(num : positive) return positive is
+        variable v_result : positive  := 1;
+    begin
+        while (v_result <= num) loop
+            v_result    := v_result * 2;
+        end loop;
+        return v_result;
+    end function f_next_pow2;
+
+    -------------------------------------------------
     -- mem type
     -------------------------------------------------
     constant c_n_rows       : natural := 40;
     constant c_n_max_cols   : natural := 288;
-    type t_ram is array(0 to (c_n_rows*c_n_max_cols)-1) of std_logic;
+    constant c_mem_depth    : natural := f_next_pow2(c_n_rows * c_n_max_cols);
+    type t_ram is array(0 to c_mem_depth-1) of std_logic;
     signal r_mem_1  : t_ram;
     signal r_mem_2  : t_ram;
 
@@ -132,8 +145,8 @@ architecture arc_interleaver of hf_mod_interleaver is
     signal r_read_pnter_s4  : unsigned(1 downto 0)  := to_unsigned(0, 2);
 
     -- read mem signals
-    --signal r_raddr_mem1     : unsigned(13 downto 00)  := to_unsigned(0, 14);
-    --signal r_raddr_mem2     : unsigned(13 downto 00)  := to_unsigned(0, 14);
+    signal r_raddr_mem1     : unsigned(13 downto 00)  := to_unsigned(0, 14);
+    signal r_raddr_mem2     : unsigned(13 downto 00)  := to_unsigned(0, 14);
     signal r_rdata_mem1     : std_logic;
     signal r_rdata_mem2     : std_logic;
 
@@ -199,7 +212,7 @@ begin
             r_read_valid_s2     <= '0';
             r_read_sop_s2       <= '0';
             r_read_eop_s2       <= '0';
-            --r_read_addr_s2      <= (others => '0');
+            r_read_addr_s2      <= (others => '0');
             r_read_pnter_s2     <= (others => '0');
 
             r_read_valid_s3     <= '0';
@@ -214,8 +227,6 @@ begin
             r_m_read_eop        <= '0';
             r_read_pnter_s4     <= (others => '0');
 
-            --r_raddr_mem1        <= (others => '0');
-            --r_raddr_mem2        <= (others => '0');
 
         elsif rising_edge(i_clk) then
 
