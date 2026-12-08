@@ -20,7 +20,7 @@ entity hf_mod_interleaver is
         m_sop       : out std_logic;
         m_eop       : out std_logic;
 
-        i_config    : std_logic_vector(2 downto 0)  -- [1:0] = bit rate(0: 150, 1: 300, 2: 600, 3: 1200)
+        i_config    : in std_logic_vector(2 downto 0)  -- [1:0] = bit rate(0: 150, 1: 300, 2: 600, 3: 1200)
                                                     -- [2]   = interleaver mode (0: short, 1: long)
     );
 end hf_mod_interleaver;

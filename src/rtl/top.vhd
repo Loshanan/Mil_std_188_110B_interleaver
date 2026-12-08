@@ -9,8 +9,7 @@ use ieee.numeric_std.all;
 
 entity top is 
     generic (
-        g_BIT_PERIOD    : natural                       := 234;     -- bit period in clk cycles: 27MHz clk, 115200 baud rate (9600: 2812, 115200: 234)
-        g_INTL_CONFIG   : std_logic_vector(2 downto 0)  := "000"    -- TODO: make it configurable in run
+        g_BIT_PERIOD    : natural                       := 234     -- bit period in clk cycles: 27MHz clk, 115200 baud rate (9600: 2812, 115200: 234)
     );
     port (
         i_clk   : in std_logic;
@@ -32,6 +31,7 @@ architecture arc_top of top is
     -- memory
 
     -- IO signals
+    signal w_gvio_intl_config   : std_logic_vector(2 downto 0);
 
     -- conponents
     component uart_avlnst_bridge is
@@ -80,7 +80,7 @@ architecture arc_top of top is
             m_sop       : out std_logic;
             m_eop       : out std_logic;
     
-            i_config    : std_logic_vector(2 downto 0)  -- [1:0] = bit rate(0: 150, 1: 300, 2: 600, 3: 1200)
+            i_config    : in std_logic_vector(2 downto 0)  -- [1:0] = bit rate(0: 150, 1: 300, 2: 600, 3: 1200)
                                                         -- [2]   = interleaver mode (0: short, 1: long)
         );
     end component;
@@ -144,6 +144,6 @@ begin
         m_data      => w_rx_data,
         m_sop       => w_rx_sop,
         m_eop       => w_rx_eop,
-        i_config    => g_INTL_CONFIG
+        i_config    => w_gvio_intl_config
     );
 end architecture;

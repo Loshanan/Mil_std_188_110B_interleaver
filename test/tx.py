@@ -3,7 +3,7 @@ import constants
 
 def main():
 
-    bt = 150                # 150 bits per sec
+    bt = 1200                # 150 bits per sec
     intl_str = "short"      # short interleaver setting
     bt_str = str(bt)
 

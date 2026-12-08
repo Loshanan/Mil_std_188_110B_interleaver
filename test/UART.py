@@ -1,4 +1,5 @@
 import serial
+import time
 
 class UART:
     def __init__(self, port="/dev/ttyUSB1", baudrate=115200, timeout=1):
@@ -18,13 +19,18 @@ class UART:
             timeout=self.timeout,
         )
 
-    def send(self, message):
+    def send(self, message, chunk_size=16, delay=0.01):
         '''
             expecting message as array of binary strings
+            chunk_size: bytes written per burst
+            delay: seconds to wait between bursts
         '''
         data = bytes(int(m, 2) for m in message)
         print(f"Sending {len(data)} bytes")
-        self.ser.write(data)
+        for i in range(0, len(data), chunk_size):
+            self.ser.write(data[i:i + chunk_size])
+            self.ser.flush()          # block until the chunk has left the OS buffer
+            time.sleep(delay)
 
     def receive(self, file_name):
         f = open(file_name, "w")
