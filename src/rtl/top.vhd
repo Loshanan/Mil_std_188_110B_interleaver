@@ -9,7 +9,8 @@ use ieee.numeric_std.all;
 
 entity top is 
     generic (
-        g_BIT_PERIOD    : natural                       := 234     -- bit period in clk cycles: 27MHz clk, 115200 baud rate (9600: 2812, 115200: 234)
+        g_BIT_PERIOD    : natural                       := 234;     -- bit period in clk cycles: 27MHz clk, 115200 baud rate (9600: 2812, 115200: 234)
+        g_INTL_CONFIG   : std_logic_vector(2 downto 0)  := "111"
     );
     port (
         i_clk   : in std_logic;
@@ -36,7 +37,8 @@ architecture arc_top of top is
     -- conponents
     component uart_avlnst_bridge is
         generic (
-            g_BIT_PERIOD : natural := 234       -- bit period in clk cycles: 27MHz clk, 115200 baud rate
+            g_BIT_PERIOD    : natural := 234;       -- bit period in clk cycles: 27MHz clk, 115200 baud rate
+            g_INTL_CONFIG   : std_logic_vector(2 downto 0)  := "011"
         );
         port (
             i_clk       : in  std_logic;
@@ -108,7 +110,8 @@ begin
 
     uart_avlnst_bridge_inst : uart_avlnst_bridge
     generic map(
-        g_BIT_PERIOD    => g_BIT_PERIOD
+        g_BIT_PERIOD    => g_BIT_PERIOD,
+        g_INTL_CONFIG   => g_INTL_CONFIG
     )
     port map(
         i_clk       => i_clk,
@@ -144,6 +147,6 @@ begin
         m_data      => w_rx_data,
         m_sop       => w_rx_sop,
         m_eop       => w_rx_eop,
-        i_config    => w_gvio_intl_config
+        i_config    => g_INTL_CONFIG
     );
 end architecture;

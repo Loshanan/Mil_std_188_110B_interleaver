@@ -207,6 +207,7 @@ Started project on 03/Sep/2026
 29/Nov/2026 - after working for few days found issue : big memory causing unexpected errors eventhough timing was pass in nextpnr.
 03/Dev/2026 - synthesized in gowin ide and design works fine in board. need resource optimize, clean (~1.5 hour)
 08/Dev/2026 - 150 long success in board (~ 1.5 hour)
+16/Dec/2026 - all configs pass in board
 -->
 
 <!--
@@ -223,9 +224,13 @@ DONE-------------------------------------------- *) uart bridge out test
 DONE-------------------------------------------- *) board setup
 DONE-------------------------------------------- *) Synth, Route
 DONE-------------------------------------------- *) python test to run on board
-1) test for all waveforms with larger data size
-DONE-------------------------------------------- *) find reason for difference between nextpnr and gowin - nextpnr don't know that this perticular BSRAM cannot be configured to 1 or 2 bit
-DONE-------------------------------------------- *) resource opt     -- 4 BSRAM instead of 1 since GW1NR-9C doesn't support 1 bit width memory - Bad design decision
+DONE-------------------------------------------- *) test for all waveforms with larger data size
+DONE-------------------------------------------- *) find reason for difference between nextpnr and gowin - nextpnr don't know 
+                                                    that this perticular BSRAM cannot be configured to 1 or 2 bit
+DONE-------------------------------------------- *) resource opt     -- 4 BSRAM instead of 1 since GW1NR-9C doesn't support 1 bit 
+                                                    width memory - Bad design decision
+DONE-------------------------------------------- *) easify the board test 
+1) automate synth tcl flow
 2) Make it synchrounous reset for the core
    clean code
    script for tcl flow gowin

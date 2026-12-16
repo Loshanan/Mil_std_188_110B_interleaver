@@ -1,22 +1,28 @@
+import argparse
 from UART import UART
 import constants
 
+def load_bytestream(intl, bitrate):
+   in_file_name = f"../tb/sim_stim/{intl}_{bitrate}/in_{intl}_{bitrate}.csv"
+   with open(in_file_name) as f:
+       f.readline()            # discard first line
+       data = [line.split(",")[0].strip() for line in f if line.strip()]
+   return [("").join(data[i:i+8][::-1]) for i in range(0, len(data), 8)]
+
+def run_tx(uart, bytestream):
+   uart.send(bytestream)
+
 def main():
+   ap = argparse.ArgumentParser()
+   ap.add_argument("--port", default=constants.port)
+   ap.add_argument("--baud", type=int, default=constants.baudrate)
+   ap.add_argument("--bitrate", type=int, default=constants.bitrate)
+   ap.add_argument("--intl", default=constants.intlsetting)
+   args = ap.parse_args()
 
-    bt = 1200                # 150 bits per sec
-    intl_str = "short"      # short interleaver setting
-    bt_str = str(bt)
-
-    # read input data from file
-    in_file_name = f"../tb/sim_stim/{intl_str}_{bt_str}/in_{intl_str}_{bt_str}.csv"
-    with open(in_file_name) as f:
-        f.readline()            # discard first line
-        data = [line.split(",")[0].strip() for line in f if line.strip()]
-    bytestream = [("").join(data[i:i+8][::-1]) for i in range(0, len(data), 8)]
-
-    uart = UART(baudrate=constants.baudrate)
-    uart.send(bytestream)
-    del uart
+   with UART(port=args.port, baudrate=args.baud) as uart:
+       run_tx(uart, load_bytestream(args.intl, args.bitrate))
 
 if __name__ == "__main__":
-    main()
+   main()
+

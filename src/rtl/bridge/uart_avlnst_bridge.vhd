@@ -4,7 +4,8 @@ use ieee.numeric_std.all;
 
 entity uart_avlnst_bridge is
     generic (
-        g_BIT_PERIOD : natural := 234       -- bit period in clk cycles: 27MHz clk, 115200 baud rate
+        g_BIT_PERIOD    : natural := 234;       -- bit period in clk cycles: 27MHz clk, 115200 baud rate
+        g_INTL_CONFIG   : std_logic_vector(2 downto 0)  := "011"
     );
     port (
         i_clk       : in  std_logic;
@@ -34,6 +35,39 @@ end uart_avlnst_bridge;
 architecture arc_uart_avlnst_bridge of uart_avlnst_bridge is
 
     -------------------------------------------------
+    -- function
+    -------------------------------------------------
+    function f_byte_size(vec_type : boolean; config : std_logic_vector(2 downto 0)) return natural is
+        variable v_in_size  : natural;
+        variable v_out_size : natural;
+    begin
+        case config is
+            when "000" | "001" | "010" =>
+                v_in_size   := 30; -- 30 bytes
+                v_out_size  := 90;
+            when "011"  =>
+                v_in_size   := 60;
+                v_out_size  := 180;
+            when "100" | "101" | "110" =>
+                v_in_size   := 30;
+                v_out_size  := 720;
+            when "111"  =>
+                v_in_size   := 60;
+                v_out_size  := 1440;
+            when others =>
+                v_in_size   := 30;
+                v_out_size  := 90;
+        end case;
+        
+        if (vec_type) then -- output size
+            return v_out_size;
+        else               -- input size
+            return v_in_size;
+        end if;
+
+    end;
+
+    -------------------------------------------------
     -- constant
     -------------------------------------------------
     -- uart baud rate
@@ -44,8 +78,8 @@ architecture arc_uart_avlnst_bridge of uart_avlnst_bridge is
     constant c_AE_LEVEL     : natural := 16;
     constant c_AF_LEVEL     : natural := 112;
     -- total bye count
-    constant c_IN_BYTE_CNT  : natural := 30; -- 30 bytes for 150bps short intl setting as input frame length
-    constant c_OUT_BYTE_CNT : natural := 90; -- 90 for 150bps short intl setting
+    constant c_IN_BYTE_CNT  : natural := f_byte_size(false, g_INTL_CONFIG);
+    constant c_OUT_BYTE_CNT : natural := f_byte_size(true, g_INTL_CONFIG);
 
     -------------------------------------------------
     -- mem type

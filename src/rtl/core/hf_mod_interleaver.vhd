@@ -240,17 +240,30 @@ begin
                 if (w_intl_empty = '1' and s_sop = '1' and r_sr_wf_count(0) = '1') then
                     r_cfg_bit_rate  <= i_config(1 downto 0);
                     r_cfg_intl_mode <= i_config(2);
-                    if (i_config(2) = '1') then
-                        if (i_config(1 downto 0) = "11") then
-                            r_cfg_col_count <= shift_left(r_cfg_col_count, 4);
-                        else
-                            r_cfg_col_count <= shift_left(r_cfg_col_count, 3);
-                        end if;
-                    else
-                        if (i_config(1 downto 0) = "11") then
-                            r_cfg_col_count <= shift_left(r_cfg_col_count, 1);
-                        end if;
-                    end if;
+--                    if (i_config(2) = '1') then
+--                        if (i_config(1 downto 0) = "11") then
+--                            r_cfg_col_count <= shift_left(r_cfg_col_count, 4);
+--                        else
+--                            r_cfg_col_count <= shift_left(r_cfg_col_count, 3);
+--                        end if;
+--                    else
+--                        if (i_config(1 downto 0) = "11") then
+--                            r_cfg_col_count <= shift_left(r_cfg_col_count, 1);
+--                        end if;
+--                    end if;
+                    case i_config is
+                        when "000" | "001" | "010" =>
+                            r_cfg_col_count <= to_unsigned(18, 9);
+                        when "011" =>
+                            r_cfg_col_count <= to_unsigned(36, 9);
+                        when "100" | "101" | "110" =>
+                            r_cfg_col_count <= to_unsigned(144, 9);
+                        when "111" =>
+                            r_cfg_col_count <= to_unsigned(288, 9);
+                        when others =>
+                            r_cfg_col_count <= to_unsigned(18, 9);
+                    end case;
+
                 end if;
 
                 ---------------------------------------------------------------
