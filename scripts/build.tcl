@@ -1,26 +1,23 @@
-# root directory
-set root /mnt/work/projects/hf_mod_interleaver/
+set root   $::env(ROOT)
+set top    $::env(TOP)
 
-# set device
-set_device -device_version C GW1NR-LV9QN88PC6/I5 
+set_device -device_version $::env(GW_VER) $::env(DEVICE)
 
-# source files
-add_file -type vhdl $root/src/rtl/fifo/fifo_sync.vhd
-add_file -type vhdl $root/src/rtl/uart/uart_trx.vhd
-add_file -type vhdl $root/src/rtl/bridge/uart_avlnst_bridge.vhd
-add_file -type vhdl $root/src/rtl/core/hf_mod_interleaver.vhd
-add_file -type vhdl $root/src/rtl/top.vhd
+# Same file list the Makefile passes to yosys, so the flows can't drift
+foreach f $::env(RTL) {
+    add_file -type vhdl "$root/$f"
+}
 
-# constraints
-add_file -type cst $root/src/sdc/tangnano9k.cst
-add_file -type sdc $root/src/sdc/clock.sdc
+add_file -type cst "$root/$::env(CST)"
+if {[file exists "$root/$::env(SDC)"]} {
+    add_file -type sdc "$root/$::env(SDC)"
+} else {
+    puts "WARNING: no SDC found, timing will be unconstrained"
+}
 
-# options
-set_option -top_module top
+set_option -top_module $top
 set_option -vhdl_std vhd1993
-set_option -output_base_name top
+set_option -output_base_name $top
 
-# synth and impl
 run all
-
 

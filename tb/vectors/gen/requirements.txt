@@ -1,0 +1,9 @@
+# Python packages for the interleaver test-vector scripts
+# Install with:  pip install -r requirements.txt
+
+# gen_tv.py (test vector generation)
+numpy>=1.22
+pandas>=1.3
+
+# write_addr.py / read_addr.py (order plots only; gen_tv.py does not need it)
+matplotlib>=3.5

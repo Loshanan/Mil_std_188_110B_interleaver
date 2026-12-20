@@ -1,0 +1,9 @@
+# Python packages for the board test scripts (board/)
+# Install with:  pip install -r requirements.txt
+
+# UART.py (serial port access)
+pyserial>=3.5
+
+# compare.py (board log vs golden comparison)
+numpy>=1.22
+pandas>=1.3

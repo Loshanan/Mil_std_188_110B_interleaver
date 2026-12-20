@@ -1,4 +1,3 @@
-**Note:** This project is under active development and expected to be completed by **November 01, 2026**
 # MIL\_STD\_188\_110B HF modem Interleaver Design in VHDL
 
 Board: Gowin Tang Nano 9k
@@ -220,7 +219,7 @@ DONE-------------------------------------------- *) Generate all test vectors wi
 DONE-------------------------------------------- *) Stress test on fifo
 DONE-------------------------------------------- *) uart bridge in test
 DONE-------------------------------------------- *) uart bridge out test
-1) add pass count to regression
+DONE-------------------------------------------- *) add pass count to regression
 DONE-------------------------------------------- *) board setup
 DONE-------------------------------------------- *) Synth, Route
 DONE-------------------------------------------- *) python test to run on board
@@ -230,13 +229,27 @@ DONE-------------------------------------------- *) find reason for difference b
 DONE-------------------------------------------- *) resource opt     -- 4 BSRAM instead of 1 since GW1NR-9C doesn't support 1 bit 
                                                     width memory - Bad design decision
 DONE-------------------------------------------- *) easify the board test 
-1) automate synth tcl flow
+DONE-------------------------------------------- *) automate synth tcl flow
+DONE-------------------------------------------- *) directory structure and make file
+DONE-------------------------------------------- *) check board test requirements
+DONE-------------------------------------------- *) fix file path issue in board test make flow vs python
+DONE-------------------------------------------- *) board test compare logs
+DONE-------------------------------------------- *) gen vectors with seed at top in file - add readme, gen for all or one
+DONE-------------------------------------------- *) add read and write order plots to doc
+DONE-------------------------------------------- *) clean makefile
+DONE-------------------------------------------- *) verify all make options
+DONE-------------------------------------------- *) add config as generic top
 2) Make it synchrounous reset for the core
    clean code
-   script for tcl flow gowin
-   clean makefile
 3) update memory to 4 bit data width
 4) clean 
 *) Documentation and finish
 *) push and CV update
+
+Problems:
+*) make oss dont' know about what config is build for, it says no chagnes to be done even if we want to run for another intl config
+*) make gowin don't accept generics in sh, so need to manually edit the top file to change intl config
+
+TODO:
+*) make the uart baud rate configureable from outside
 -->
